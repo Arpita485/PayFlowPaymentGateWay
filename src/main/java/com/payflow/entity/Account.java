@@ -64,6 +64,38 @@ public class Account {
 
     }
 
+    //deposit
+    public BigDecimal deposit(BigDecimal amount){
+        if(amount==null){
+            throw new IllegalArgumentException("Amount is null");
+        }
+        if(amount.compareTo(BigDecimal.ZERO)<=0){
+            throw new IllegalArgumentException("Amount is invalid or zero");
+        }
+        if(status!=AccountStatus.ACTIVE){
+            throw new IllegalArgumentException("Account status is not Active");
+        }
+        balance=amount.add(balance);
+        return balance;
+    }
+
+    //withdraw
+    public BigDecimal withdraw(BigDecimal amount){
+        if(amount==null){
+            throw new IllegalArgumentException("Amount is null");
+        }
+        if(amount.compareTo(BigDecimal.ZERO)<=0){
+            throw new IllegalArgumentException("Amount is invalid or zero");
+        }
+        if(status!=AccountStatus.ACTIVE){
+            throw new IllegalArgumentException("Account status is not Active");
+        }
+         if(balance.compareTo(amount)<0){
+            throw new IllegalArgumentException("Balance is insufficient");
+        }
+        balance = balance.subtract(amount);
+        return balance;
+    }
 }
 
 

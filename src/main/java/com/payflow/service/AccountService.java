@@ -6,10 +6,7 @@ import com.payflow.entity.Account;
 import com.payflow.entity.AccountStatus;
 import com.payflow.repository.AccountRepository;
 import jakarta.transaction.Transactional;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-
-import java.awt.image.RescaleOp;
 import java.util.List;
 
 @Service
