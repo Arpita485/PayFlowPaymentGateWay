@@ -1,7 +1,5 @@
 package com.payflow.dto;
-
 import com.payflow.entity.AccountStatus;
-
 import java.math.BigDecimal;
 
 public class AccountResponseDTO {

@@ -31,6 +31,18 @@ public class Transaction {
     @Column(nullable = false)
     private Instant createdAt;
 
+    @Column(name="transfer_id")
+    private UUID transferId;
+
+    public Transaction( Account account, BigDecimal amount, TransactionType type, TransactionStatus status, Instant createdAt, UUID transferId) {
+        this.account = account;
+        this.amount = amount;
+        this.type = type;
+        this.status = status;
+        this.createdAt = createdAt;
+        this.transferId = transferId;
+    }
+
     protected Transaction(){}
 
     public Transaction(  Account account, BigDecimal amount, TransactionType type, TransactionStatus status, Instant createdAt){
@@ -47,4 +59,5 @@ public class Transaction {
     public TransactionType getType( ){return  type;}
     public TransactionStatus getStatus( ){return status;}
     public Instant getCreatedAt( ){return  createdAt;}
+    public UUID getTransferId() {return transferId;}
 }

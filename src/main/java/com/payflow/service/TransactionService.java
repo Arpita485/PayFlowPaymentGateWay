@@ -12,6 +12,8 @@ import com.payflow.repository.TransactionRepository;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.stereotype.Service;
 import java.time.Instant;
+import java.util.List;
+import java.util.UUID;
 
 @Service
 public class TransactionService {
@@ -84,6 +86,51 @@ public class TransactionService {
                 transaction.getCreatedAt(),
                 account.getBalance()
         );
+    }
+
+    //Transaction By Id
+    public  TransactionResponseDTO transactionById(UUID transactionId){
+
+        Transaction transaction = transactionRepository.findById(transactionId)
+                .orElseThrow(() -> new RuntimeException("Transaction not found"));
+
+        Account account = transaction.getAccount();
+
+        return new TransactionResponseDTO(
+                transaction.getTransactionId(),
+                account.getId(),
+                account.getAccountNumber(),
+                transaction.getAmount(),
+                transaction.getType(),
+                transaction.getStatus(),
+                transaction.getCreatedAt(),
+                account.getBalance()
+        );
+    }
+
+    //Transaction by account
+    public List<TransactionResponseDTO> transactionByAccount(Long accountId){
+        List<Transaction> transaction= transactionRepository.findByAccount_IdOrderByCreatedAtDesc(accountId);
+
+        List<TransactionResponseDTO> response= transaction.stream()
+                .map(txn -> {
+                    Account account = txn.getAccount();
+
+                    return new TransactionResponseDTO(
+                            txn.getTransactionId(),
+                            account.getId(),
+                            account.getAccountNumber(),
+                            txn.getAmount(),
+                            txn.getType(),
+                            txn.getStatus(),
+                            txn.getCreatedAt(),
+                            account.getBalance()
+                    );
+                })
+                .toList();
+
+        return response;
+
     }
 
 

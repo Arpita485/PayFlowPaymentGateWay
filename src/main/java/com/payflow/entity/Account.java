@@ -41,6 +41,7 @@ public class Account {
     public AccountStatus getStatus(){
         return  status;
     }
+    public Long getId() {return id;}
 
     public void updateAccountHolder(String accountHolder){
         this.accountHolder=accountHolder;
