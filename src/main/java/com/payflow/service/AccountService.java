@@ -27,7 +27,7 @@ public class AccountService {
 
         Account account = new Account(requestDTO.getAccountNumber(), requestDTO.getAccountHolder(), requestDTO.getBalance());
         Account savedAccount = accountRepository.save(account);
-        AccountResponseDTO responseDTO = new AccountResponseDTO(savedAccount.getAccountNumber(), savedAccount.getAccountHolder(), savedAccount.getBalance(), savedAccount.getStatus());
+        AccountResponseDTO responseDTO = new AccountResponseDTO(savedAccount.getId(),savedAccount.getAccountNumber(), savedAccount.getAccountHolder(), savedAccount.getBalance(), savedAccount.getStatus());
         return responseDTO;
     }
 
@@ -36,6 +36,7 @@ public class AccountService {
         List<Account>  accounts =accountRepository.findByStatus(AccountStatus.ACTIVE);
 
         List<AccountResponseDTO> responseDTO= accounts.stream().map(account -> new AccountResponseDTO(
+                     account.getId(),
                      account.getAccountNumber(),
                      account.getAccountHolder(),
                      account.getBalance(),
@@ -48,7 +49,9 @@ public class AccountService {
     public AccountResponseDTO getAccountById(Long id){
         Account accounts= accountRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Account not found with id" + id));
-        AccountResponseDTO responseDTO= new AccountResponseDTO(accounts.getAccountNumber(),
+        AccountResponseDTO responseDTO= new AccountResponseDTO(
+                accounts.getId(),
+                accounts.getAccountNumber(),
                 accounts.getAccountHolder(),
                 accounts.getBalance(),
                 accounts.getStatus());
@@ -59,7 +62,9 @@ public class AccountService {
     public AccountResponseDTO getAccountByNumber(String accountNumber){
         Account account=accountRepository.findByAccountNumber(accountNumber)
                 .orElseThrow(()-> new ResourceNotFoundException("Account not found with account number " + accountNumber));
-        AccountResponseDTO response=new AccountResponseDTO(account.getAccountNumber(),
+        AccountResponseDTO response=new AccountResponseDTO(
+                account.getId(),
+                account.getAccountNumber(),
                 account.getAccountHolder(),
                 account.getBalance(),
                 account.getStatus());
@@ -83,6 +88,7 @@ public class AccountService {
 
         //convert account obj-> responeDTO obj
         AccountResponseDTO response= new AccountResponseDTO(
+                saved.getId(),
                 saved.getAccountNumber(),
                 saved.getAccountHolder(),
                 saved.getBalance(),
@@ -97,6 +103,7 @@ public class AccountService {
              .orElseThrow( () -> new ResourceNotFoundException("Account not found with id" + id));
      account.blockAccount();
      AccountResponseDTO response=new AccountResponseDTO(
+             account.getId(),
              account.getAccountNumber(),
              account.getAccountHolder(),
              account.getBalance(),
@@ -112,6 +119,7 @@ public class AccountService {
                 .orElseThrow( () -> new ResourceNotFoundException("Account not found with id" + id));
         account.closeAccount();
         AccountResponseDTO response=new AccountResponseDTO(
+                account.getId(),
                 account.getAccountNumber(),
                 account.getAccountHolder(),
                 account.getBalance(),
@@ -125,6 +133,7 @@ public class AccountService {
 
         return accounts.stream()
                 .map(account -> new AccountResponseDTO(
+                        account.getId(),
                         account.getAccountNumber(),
                         account.getAccountHolder(),
                         account.getBalance(),

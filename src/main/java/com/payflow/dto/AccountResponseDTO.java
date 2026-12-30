@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 
 public class AccountResponseDTO {
 
+    private final Long id;
     private final String accountNumber;
     private final String accountHolder;
     private final BigDecimal balance;
@@ -11,13 +12,15 @@ public class AccountResponseDTO {
 
     //constructor
 
-    public AccountResponseDTO(String accountNumber, String accountHolder, BigDecimal balance, AccountStatus status){
+    public AccountResponseDTO(Long id, String accountNumber, String accountHolder, BigDecimal balance, AccountStatus status){
+        this.id= id;
         this.accountNumber=accountNumber;
         this.accountHolder=accountHolder;
         this.balance=balance;
         this.status=status;
     }
     //Getters
+    public Long getId(){return  id;}
     public String getAccountNumber(){
         return  accountNumber;
     }
