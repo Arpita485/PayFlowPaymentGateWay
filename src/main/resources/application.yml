@@ -3,10 +3,10 @@ spring:
     name: payflow
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/PayFlowDB
-    username: postgres
-    password: ${DB_PASSWORD}
-    driver-class-name: org.postgresql.Driver
+      url: ${DB_URL}
+      username: ${DB_USERNAME}
+      password: ${DB_PASSWORD}
+      driver-class-name: org.postgresql.Driver
 
   jpa:
     hibernate:
