@@ -7,6 +7,7 @@ import com.payflow.entity.Account;
 import com.payflow.entity.Transaction;
 import com.payflow.entity.TransactionStatus;
 import com.payflow.entity.TransactionType;
+import com.payflow.exception.ResourceNotFoundException;
 import com.payflow.repository.AccountRepository;
 import com.payflow.repository.TransactionRepository;
 import org.springframework.transaction.annotation.Transactional;
@@ -30,7 +31,7 @@ public class TransactionService {
     @Transactional
     public TransactionResponseDTO deposit(DepositRequestDTO request) {
         Account account = accountRepository.findByIdForUpdate(request.getAccountId())
-                .orElseThrow(() -> new RuntimeException(" Account not found"));
+                .orElseThrow(() -> new ResourceNotFoundException(" Account not found with id " + request.getAccountId()));
 
         account.deposit(request.getAmount());
         Transaction transaction = new Transaction(
@@ -58,7 +59,7 @@ public class TransactionService {
 
         // 1. Fetch Account entity
         Account account = accountRepository.findByIdForUpdate(request.getAccountId())
-                .orElseThrow(() -> new RuntimeException("Account not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Account not found with account number " + request.getAccountId()));
 
         // 2. Update account balance
         account.withdraw(request.getAmount());
@@ -92,7 +93,7 @@ public class TransactionService {
     public  TransactionResponseDTO transactionById(UUID transactionId){
 
         Transaction transaction = transactionRepository.findById(transactionId)
-                .orElseThrow(() -> new RuntimeException("Transaction not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Transaction not found with ID " + transactionId));
 
         Account account = transaction.getAccount();
 

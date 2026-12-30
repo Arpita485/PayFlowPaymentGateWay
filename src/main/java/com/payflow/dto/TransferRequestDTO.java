@@ -1,5 +1,8 @@
 package com.payflow.dto;
+import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+
 import java.math.BigDecimal;
 
 public class TransferRequestDTO {
@@ -7,12 +10,16 @@ public class TransferRequestDTO {
     public TransferRequestDTO() {
     }
 
-    @NotNull
+    @NotNull(message = "Sender account ID is required")
+    @Positive(message = "Sender account ID must be positive")
     private Long senderAccountId;
 
-    @NotNull
+    @NotNull(message = "Receiver account ID is required")
+    @Positive(message = "Receiver account ID must be positive")
     private Long receiverAccountId;
 
+    @NotNull(message = "Transfer amount is required")
+    @DecimalMin(value = "0.00", inclusive = false, message = "Transfer amount must be greater than zero")
     private BigDecimal amount;
 
     public Long getSenderAccountId() {

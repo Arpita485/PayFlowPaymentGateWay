@@ -7,7 +7,6 @@ import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.List;
 
 @RestController
@@ -69,6 +68,10 @@ public class AccountController {
         return ResponseEntity.ok(response);
     }
 
-
+    @GetMapping("/all")
+    public ResponseEntity<List<AccountResponseDTO>> getAllAccounts() {
+        List<AccountResponseDTO> response = accountService.getAllAccounts();
+        return ResponseEntity.ok(response);
+    }
 
 }

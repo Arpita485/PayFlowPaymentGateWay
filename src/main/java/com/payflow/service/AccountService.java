@@ -4,6 +4,7 @@ import com.payflow.dto.AccountResponseDTO;
 import com.payflow.dto.UpdateAccountRequestDTO;
 import com.payflow.entity.Account;
 import com.payflow.entity.AccountStatus;
+import com.payflow.exception.ResourceNotFoundException;
 import com.payflow.repository.AccountRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
@@ -46,7 +47,7 @@ public class AccountService {
 
     public AccountResponseDTO getAccountById(Long id){
         Account accounts= accountRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Account not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Account not found with id" + id));
         AccountResponseDTO responseDTO= new AccountResponseDTO(accounts.getAccountNumber(),
                 accounts.getAccountHolder(),
                 accounts.getBalance(),
@@ -57,7 +58,7 @@ public class AccountService {
     //findByAccountNumber
     public AccountResponseDTO getAccountByNumber(String accountNumber){
         Account account=accountRepository.findByAccountNumber(accountNumber)
-                .orElseThrow(()-> new RuntimeException("Account not found"));
+                .orElseThrow(()-> new ResourceNotFoundException("Account not found with account number " + accountNumber));
         AccountResponseDTO response=new AccountResponseDTO(account.getAccountNumber(),
                 account.getAccountHolder(),
                 account.getBalance(),
@@ -72,7 +73,7 @@ public class AccountService {
 
         //find existing account
         Account account = accountRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Account not exists"));
+                .orElseThrow(() -> new ResourceNotFoundException("Account not found with id" + id));
 
         //update holder name
           account.updateAccountHolder(requestDTO.getAccountHolderU());
@@ -93,7 +94,7 @@ public class AccountService {
     @Transactional
     public AccountResponseDTO blockAccount(Long id){
      Account account= accountRepository.findById(id)
-             .orElseThrow( () -> new RuntimeException("Account not found"));
+             .orElseThrow( () -> new ResourceNotFoundException("Account not found with id" + id));
      account.blockAccount();
      AccountResponseDTO response=new AccountResponseDTO(
              account.getAccountNumber(),
@@ -108,7 +109,7 @@ public class AccountService {
     @Transactional
     public AccountResponseDTO closeAccount(Long id){
         Account account= accountRepository.findById(id)
-                .orElseThrow( () -> new RuntimeException("Account not found"));
+                .orElseThrow( () -> new ResourceNotFoundException("Account not found with id" + id));
         account.closeAccount();
         AccountResponseDTO response=new AccountResponseDTO(
                 account.getAccountNumber(),
@@ -117,6 +118,19 @@ public class AccountService {
                 account.getStatus()
         );
         return response;
+    }
+
+    public List<AccountResponseDTO> getAllAccounts() {
+        List<Account> accounts = accountRepository.findAll();
+
+        return accounts.stream()
+                .map(account -> new AccountResponseDTO(
+                        account.getAccountNumber(),
+                        account.getAccountHolder(),
+                        account.getBalance(),
+                        account.getStatus()
+                ))
+                .toList();
     }
 
 

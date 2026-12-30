@@ -3,6 +3,7 @@ package com.payflow.service;
 import com.payflow.dto.TransferRequestDTO;
 import com.payflow.dto.TransferResponseDTO;
 import com.payflow.entity.*;
+import com.payflow.exception.ResourceNotFoundException;
 import com.payflow.repository.AccountRepository;
 import com.payflow.repository.TransactionRepository;
 import jakarta.transaction.Transactional;
@@ -27,15 +28,15 @@ public class TransferService {
     public TransferResponseDTO transferAPI(TransferRequestDTO request) {
 
         if (request.getSenderAccountId().equals(request.getReceiverAccountId())) {
-            throw new RuntimeException("Transfer accounts are same");
+            throw new IllegalArgumentException("Sender and receiver accounts cannot be the same");
         }
         Long firstId = Math.min(request.getSenderAccountId(), request.getReceiverAccountId());
         Long secondId = Math.max(request.getSenderAccountId(), request.getReceiverAccountId());
 
         Account account1 = accountRepository.findByIdForUpdate(firstId)
-                .orElseThrow(() -> new RuntimeException("Account id not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Account id not found with id " + firstId));
         Account account2 = accountRepository.findByIdForUpdate(secondId)
-                .orElseThrow(() -> new RuntimeException("Account id not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Account id not found with id " + secondId));
 
         Account sender;
         Account receiver;
@@ -56,7 +57,7 @@ public class TransferService {
             throw new IllegalArgumentException("Transfer amount is null");
         }
         if (request.getAmount().compareTo(BigDecimal.ZERO) <= 0) {
-            throw new IllegalArgumentException(("Amount is null"));
+            throw new IllegalArgumentException(("Transfer amount must be greater than zero"));
         }
 
         if (sender.getBalance().compareTo(request.getAmount()) < 0) {
